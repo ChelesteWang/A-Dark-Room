@@ -12,6 +12,7 @@ var Events = {
 	_SHIELD_COOLDOWN: 10,
 	_STIM_COOLDOWN: 10,
 	_LEAVE_COOLDOWN: 1,
+	_PAUSE_COOLDOWN: 3,
 	STUN_DURATION: 4000,
 	ENERGISE_MULTIPLIER: 4,
 	EXPLOSION_DURATION: 3000,
@@ -88,21 +89,6 @@ var Events = {
 
 		$('<div>').text(scene.notification).appendTo(desc);
 
-		// Draw pause button
-		/* Disable for now, because it doesn't work and looks weird
-		var pauseBox = $('<div>').attr('id', 'pauseButton').appendTo(desc);
-		var pause = new Button.Button({
-			id: 'pause',
-			text: '',
-			cooldown: Events._PAUSE_COOLDOWN,
-			click: Events.togglePause
-		}).appendTo(pauseBox);
-		$('<span>').addClass('text').insertBefore(pause.children('.cooldown'));
-		$('<div>').addClass('clear').appendTo(pauseBox);
-		Events.setPause(pause, 'set');
-		Events.removePause(pause, 'set');
-		*/
-
 		var fightBox = $('<div>').attr('id', 'fight').appendTo(desc);
 		// Draw the wanderer
 		Events.createFighterDiv('@', World.health, World.getMaxHealth()).attr('id', 'wanderer').appendTo(fightBox);
@@ -155,6 +141,19 @@ var Events = {
 		}
 		$('<div>').addClass('clear').appendTo(healBtns);
 		Events.setHeal(healBtns);
+		
+		// Draw pause button
+		var pauseBox = $('<div>').attr('id', 'pauseButton').appendTo(btns);
+		var pause = new Button.Button({
+			id: 'pause',
+			text: '',
+			cooldown: Events._PAUSE_COOLDOWN,
+			click: Events.togglePause
+		}).appendTo(pauseBox);
+		$('<span>').addClass('text').insertBefore(pause.children('.cooldown'));
+		$('<div>').addClass('clear').appendTo(pauseBox);
+		Events.setPause(pause, 'set');
+		Events.removePause(pause, 'set');
 		
 		// Set up the enemy attack timers
 		Events.startEnemyAttacks();
